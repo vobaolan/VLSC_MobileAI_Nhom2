@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">AI Smart Notes</string>
+    <string name="welcome_title">AI Smart Notes – Nhóm 2 (VLSC)</string>
+    <string name="welcome_subtitle">Khung dự án MVVM + ViewBinding + BuildConfig sẵn sàng triển khai từ Buổi 11</string>
+</resources>

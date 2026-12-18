@@ -1,0 +1,4 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Base.Theme.VLSC_MobileAI_Nhom2" parent="Theme.Material3.DayNight.NoActionBar" />
+    <style name="Theme.VLSC_MobileAI_Nhom2" parent="Base.Theme.VLSC_MobileAI_Nhom2" />
+</resources>
