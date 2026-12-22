@@ -2,6 +2,7 @@ import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.ksp)
 }
 
 val localProps = Properties().apply {
@@ -10,7 +11,16 @@ val localProps = Properties().apply {
         file.inputStream().use { load(it) }
     }
 }
-val geminiApiKey = localProps.getProperty("GEMINI_API_KEY", "")
+val geminiApiKey: String = localProps
+    .getProperty("GEMINI_API_KEY", "")
+    .trim()
+    .replace("\\", "\\\\")
+    .replace("\"", "\\\"")
+val geminiModel: String = localProps
+    .getProperty("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    .trim()
+    .replace("\\", "\\\\")
+    .replace("\"", "\\\"")
 
 android {
     namespace = "vn.edu.vlsc.mobileainhom2"
@@ -25,6 +35,7 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "GEMINI_API_KEY", "\"$geminiApiKey\"")
+        buildConfigField("String", "GEMINI_MODEL", "\"$geminiModel\"")
     }
 
     buildTypes {
@@ -58,6 +69,17 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.kotlinx.coroutines.android)
+
+    // Room + KSP
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+
+    // Retrofit + OkHttp (Gemini API)
+    implementation(libs.retrofit)
+    implementation(libs.retrofit.converter.gson)
+    implementation(libs.okhttp)
+    implementation(libs.okhttp.logging.interceptor)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
