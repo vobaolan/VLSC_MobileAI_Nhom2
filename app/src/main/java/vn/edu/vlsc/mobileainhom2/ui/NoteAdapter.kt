@@ -6,10 +6,12 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import vn.edu.vlsc.mobileainhom2.R
 import vn.edu.vlsc.mobileainhom2.data.local.NoteEntity
 import vn.edu.vlsc.mobileainhom2.databinding.ItemNoteBinding
 
 class NoteAdapter(
+    private val onNoteClick: (NoteEntity) -> Unit,
     private val onSummarizeClick: (NoteEntity) -> Unit,
     private val onLongClick: (NoteEntity) -> Unit
 ) : ListAdapter<NoteEntity, NoteAdapter.NoteViewHolder>(DiffCallback) {
@@ -17,14 +19,17 @@ class NoteAdapter(
     inner class NoteViewHolder(private val binding: ItemNoteBinding) :
         RecyclerView.ViewHolder(binding.root) {
         fun bind(note: NoteEntity) {
-            binding.tvTitle.text = note.title.ifBlank { "(Không tiêu đề)" }
+            val ctx = binding.root.context
+            binding.tvTitle.text = note.title.ifBlank { ctx.getString(R.string.untitled_note) }
             binding.tvContent.text = note.content
             if (note.aiSummary.isNotBlank()) {
                 binding.tvAiSummary.visibility = View.VISIBLE
-                binding.tvAiSummary.text = "AI Tóm tắt:\n${note.aiSummary}"
+                binding.tvAiSummary.text = "${ctx.getString(R.string.ai_result_title)}\n${note.aiSummary}"
             } else {
                 binding.tvAiSummary.visibility = View.GONE
             }
+            binding.root.setOnClickListener { onNoteClick(note) }
+            binding.btnDetail.setOnClickListener { onNoteClick(note) }
             binding.btnSummarize.setOnClickListener { onSummarizeClick(note) }
             binding.root.setOnLongClickListener {
                 onLongClick(note)
