@@ -1,5 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">AI Smart Notes</string>
-    <string name="welcome_title">AI Smart Notes – Nhóm 2 (VLSC)</string>
-    <string name="welcome_subtitle">Khung dự án MVVM + ViewBinding + BuildConfig sẵn sàng triển khai từ Buổi 11</string>
+    <string name="hint_title">Tiêu đề ghi chú</string>
+    <string name="hint_content">Nội dung bài học…</string>
+    <string name="btn_add_note">Lưu ghi chú</string>
+    <string name="btn_scan_ocr">Quét chữ OCR</string>
+    <string name="btn_open_detail">Chi tiết &amp; AI</string>
+    <string name="btn_summarize">Tóm tắt</string>
+    <string name="btn_explain">Giải thích</string>
+    <string name="btn_quiz">Tạo câu hỏi</string>
+    <string name="btn_save_changes">Lưu thay đổi</string>
+    <string name="btn_delete_note">Xóa ghi chú</string>
+    <string name="btn_back">Quay lại</string>
+    <string name="btn_use_text">Dùng văn bản này</string>
+    <string name="btn_pause_scan">Tạm dừng</string>
+    <string name="btn_resume_scan">Tiếp tục</string>
+    <string name="note_count_format">Tổng số ghi chú: %1$d (nhấn để xem/sửa, nhấn giữ để xóa)</string>
+    <string name="ai_status_idle">Chọn một ghi chú để xem chi tiết hoặc dùng 3 chế độ Gemini AI.</string>
+    <string name="ai_status_loading">Đang gọi Gemini AI xử lý…</string>
+    <string name="ai_status_saved">Đã cập nhật kết quả AI và lưu vào Room DB.</string>
+    <string name="ai_result_title">Kết quả Gemini AI:</string>
+    <string name="ai_result_empty">Chưa có kết quả AI. Bấm 1 trong 3 nút bên trên để gọi Gemini.</string>
+    <string name="untitled_note">(Không tiêu đề)</string>
+    <string name="msg_empty_input">Vui lòng nhập tiêu đề hoặc nội dung.</string>
+    <string name="msg_note_added">Đã lưu ghi chú mới vào Room DB.</string>
+    <string name="msg_note_updated">Đã cập nhật ghi chú.</string>
+    <string name="msg_note_deleted">Đã xóa ghi chú.</string>
+    <string name="msg_ocr_filled">Đã điền văn bản quét từ CameraX OCR.</string>
+    <string name="ocr_placeholder">Đưa sách hoặc vở vào khung camera để quét chữ…</string>
+    <string name="ocr_permission_denied">Bạn chưa cấp quyền Camera. Ứng dụng không thể mở máy quét OCR.</string>
+    <string name="ocr_camera_error">Không thể khởi động camera.</string>
+    <string name="ocr_error">Lỗi nhận diện văn bản OCR.</string>
+    <string name="ocr_empty_warning">Chưa quét được chữ nào để sử dụng.</string>
+    <string name="detail_title">Chi tiết &amp; Trợ lý AI</string>
 </resources>
